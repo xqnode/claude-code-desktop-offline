@@ -221,4 +221,6 @@ scripts\下载安装包.bat → 安装Claude桌面版.bat → 重启电脑
 
 ## 许可说明
 
-脚本为辅助工具，Claude Desktop 软件本身由 Anthropic 提供，使用须遵守其服务条款。
+本仓库脚本以 [MIT License](LICENSE) 开源。
+
+Claude Desktop 软件本身由 Anthropic 提供，使用须遵守其服务条款。
