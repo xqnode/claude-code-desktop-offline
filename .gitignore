@@ -1,0 +1,5 @@
+# 安装包体积大，不进 Git；Release zip 单独附带
+pkg/*.msix
+
+# 运行日志
+log/*.log
