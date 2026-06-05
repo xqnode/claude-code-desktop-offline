@@ -8,17 +8,15 @@
 
 ## 这个工具是干什么的？
 
-Claude Desktop 是 Anthropic 官方的 Windows 桌面应用。正常安装需要联网从官网下载。
+Claude Desktop 是 Anthropic 官方的 Windows 桌面应用。
 
-本仓库提供三个脚本：
+**从 [Releases](https://github.com/xqnode/claude-code-desktop-offline/releases) 下载的 zip 已自带 `pkg\Claude.msix`**，解压即可离线安装，无需再下载。
 
 | 你想做什么 | 双击这个文件 |
 |-----------|-------------|
-| 从官网下载安装包 | `scripts\下载安装包.bat` |
 | 安装 Claude 桌面版 | `安装Claude桌面版.bat`（根目录） |
 | 彻底卸载（含残留清理） | `卸载Claude桌面版.bat`（根目录） |
-
-下载完成后，安装包会保存到 **`pkg\Claude.msix`**（约 200MB）。
+| 更新 / 重新下载安装包（可选） | `scripts\下载安装包.bat` |
 
 ---
 
@@ -34,41 +32,48 @@ claude-code-desktop-offline/
 │   ├── install-claude-desktop.ps1  # 安装逻辑
 │   └── uninstall-claude-desktop.ps1# 卸载逻辑
 ├── pkg/                            # 安装包目录
-│   └── Claude.msix                 # 下载后放在这里（约 200MB）
+│   └── Claude.msix                 # Release zip 已自带（约 200MB）
 └── log/                            # 日志目录
     ├── download-claude-msix.log    # 下载日志（运行后自动生成）
     └── install-claude-desktop.log  # 安装日志（运行后自动生成）
 ```
 
 - **根目录 `.bat`**：日常用的入口，只有安装和卸载
-- **`scripts/`**：所有 PowerShell 脚本和下载入口
-- **`pkg/`**：存放 `Claude.msix` 安装包
+- **`scripts/`**：PowerShell 脚本；`下载安装包.bat` 仅用于更新安装包
+- **`pkg/`**：`Claude.msix` 安装包（Release zip 里已有）
 - **`log/`**：运行日志，出问题时来这里查
 
 ---
 
-## 快速开始（3 步）
+## 快速开始（2 步）
 
-### 第 1 步：下载安装包
+> 适用于从 **Releases 下载 zip** 的用户。zip 里已包含 `pkg\Claude.msix`，**不用先下载**。
 
-1. 双击 **`scripts\下载安装包.bat`**
-2. 等待下载完成（需要能访问 `claude.ai`，通常需要可直连海外或系统代理）
-3. 看到绿色提示「已保存」后，按回车关闭窗口
+### 第 1 步：解压并安装
 
-> 如果 `pkg\Claude.msix` 已存在，脚本会问你「是否覆盖下载」，输入 `yes` 才会重新下载。
+1. 解压 zip 到任意目录
+2. 确认 **`pkg\Claude.msix`** 存在（Release 包自带）
+3. 双击 **`安装Claude桌面版.bat`**
+4. 弹出 UAC 提示时，点 **「是」** 授予管理员权限
+5. 等待安装完成
 
-### 第 2 步：安装
-
-1. 确认 **`pkg\Claude.msix`** 已存在
-2. 回到根目录，双击 **`安装Claude桌面版.bat`**
-3. 弹出 UAC 提示时，点 **「是」** 授予管理员权限
-4. 等待安装完成
-
-### 第 3 步：重启电脑（很重要）
+### 第 2 步：重启电脑（很重要）
 
 安装成功后，**必须重启电脑**，才能从开始菜单打开 Claude。
 
 > 安装成功 ≠ 马上能用。MSIX 应用需要重启后才会完成注册。
+
+---
+
+## 需要更新安装包时（可选）
+
+仅当 `pkg\Claude.msix` 缺失、损坏，或想升级到最新版时使用：
+
+1. 双击 **`scripts\下载安装包.bat`**
+2. 等待下载完成（需能访问 `claude.ai`）
+3. 再运行 **`安装Claude桌面版.bat`**
+
+> 若 `pkg\Claude.msix` 已存在，脚本会询问是否覆盖；输入 `yes` 才会重新下载。
 
 ---
 
@@ -77,7 +82,7 @@ claude-code-desktop-offline/
 - **系统**：Windows 10 / Windows 11（64 位）
 - **权限**：安装和卸载需要**管理员权限**（根目录 `.bat` 会自动申请）
 - **磁盘**：至少预留 **500MB** 空间（安装包约 200MB + 临时文件）
-- **网络**：下载步骤需要能访问 `https://claude.ai`
+- **网络**：Release zip 离线安装**不需要**联网；仅更新安装包时需要访问 `https://claude.ai`
 
 ---
 
@@ -188,22 +193,22 @@ claude-code-desktop-offline/
 
 ## 典型使用场景
 
-**场景 A：第一次安装**
+**场景 A：Release 离线包安装（最常见）**
 
 ```
-scripts\下载安装包.bat → 安装Claude桌面版.bat → 重启电脑 → 开始使用
+解压 zip → 安装Claude桌面版.bat → 重启电脑 → 开始使用
 ```
 
-**场景 B：已有安装包，离线安装**
+**场景 B：更新安装包后再装**
 
 ```
-把 Claude.msix 放到 pkg\ → 安装Claude桌面版.bat → 重启电脑
+scripts\下载安装包.bat → 安装Claude桌面版.bat → 重启电脑
 ```
 
 **场景 C：安装报错，想重来**
 
 ```
-卸载Claude桌面版.bat → 重启电脑 → scripts\下载安装包.bat → 安装Claude桌面版.bat → 重启电脑
+卸载Claude桌面版.bat → 重启电脑 → 安装Claude桌面版.bat → 重启电脑
 ```
 
 **场景 D：只想卸载**
