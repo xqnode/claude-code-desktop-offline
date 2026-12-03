@@ -224,3 +224,7 @@ scripts\下载安装包.bat → 安装Claude桌面版.bat → 重启电脑
 本仓库脚本以 [CC BY-NC 4.0](LICENSE)（署名-非商业性使用）协议发布，**禁止商用**。
 
 Claude Desktop 软件本身由 Anthropic 提供，使用须遵守其服务条款。
+
+---
+
+维护者：[程序员青戈](https://github.com/xqnode) · 更多 AI 应用开发与 Agent 实战教程见 [青戈AI小栈（ai.codenice.cn）](https://ai.codenice.cn/)。
